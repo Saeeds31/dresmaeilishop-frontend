@@ -242,7 +242,7 @@ const socialLinks = computed(() => {
    اطلاعات تماس
 ============================================================ */
 const fallbackContacts = [
-  { label: "09112788834", href: "tel:09375015769", icon: "/icons/phone.svg", dir: "ltr" },
+  { label: "09367391677", href: "tel:09375015769", icon: "/icons/phone.svg", dir: "ltr" },
   { label: "گلستان - فاضل آباد خیابان رحمت آباد جنب درمانگاه شبانه روزی ابن سینا", icon: "/icons/location.svg" },
 ];
 

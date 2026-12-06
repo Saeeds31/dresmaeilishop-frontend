@@ -5,14 +5,14 @@
     <section class="flex flex-col lg:flex-row gap-6 mt-0 md:mt-10">
       <!-- سایدبار فیلتر -->
       <ProductsAside class="hidden lg:block" :selectedCategories="hasCategory ? [category.id] : []"
-        v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
+        v-model:selectedWeight="filters.attribute_value_ids" v-model:onlyAvailable="filters.inStock"
         v-model:priceRange="filters.priceRange" v-model:query="filters.search" @apply-filter="applyFilters" />
 
       <!-- نمایش محصولات -->
       <div class="flex-1">
         <ProductsSort class="hidden lg:block" v-model="sortBy" />
         <ProductsFilterMobile class="lg:hidden" :selectedCategories="hasCategory ? [category.id] : []"
-          v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
+          v-model:selectedWeight="filters.attribute_value_ids" v-model:onlyAvailable="filters.inStock"
           v-model:priceRange="filters.priceRange" v-model:query="filters.search" v-model:sortBy="sortBy"
           @apply-filter="applyFilters" />
 
@@ -77,7 +77,7 @@ const lastSlug = computed(() => {
 const filters = ref({
   search: route.query.search || "",
   category: lastSlug.value,
-  weights: [],
+  attribute_value_ids: route.query.attribute_value_ids,
   inStock: route.query.in_stock === "1",
   priceRange: [
     route.query.min_price ? Number(route.query.min_price) : "",
@@ -94,7 +94,7 @@ const apiParams = computed(() => ({
   min_price: filters.value.priceRange[0] || undefined,
   max_price: filters.value.priceRange[1] || undefined,
   category_slug: filters.value.category || undefined,
-  weight: filters.value.weights.length ? filters.value.weights.join(",") : undefined,
+  attribute_value_ids: filters.value.attribute_value_ids,
   sort_by: sortBy.value || undefined,
   page: currentPage.value || undefined,
 }));
@@ -106,7 +106,6 @@ const { data, pending, error, refresh } = await useAsyncData(
     const response = await getProducts(apiParams.value);
     return response;
   },
-  { watch: [apiParams] } // ✅ با تغییر فیلترها خودکار refetch می‌شود
 );
 
 // ✅ wishlist را جداگانه و بدون await در setup اصلی لود می‌کنیم
@@ -225,7 +224,7 @@ async function applyFilters(dataSended) {
   if (apiParams.value.in_stock) query.in_stock = apiParams.value.in_stock;
   if (apiParams.value.min_price) query.min_price = apiParams.value.min_price;
   if (apiParams.value.max_price) query.max_price = apiParams.value.max_price;
-  if (filters.value.weights.length) query.weight = filters.value.weights.join(",");
+  if (apiParams.value.attribute_value_ids) query.attribute_value_ids = apiParams.value.attribute_value_ids;
   if (sortBy.value && sortBy.value !== "newest") query.sort_by = sortBy.value;
   currentPage.value = 1;
   if (dataSended.categories && dataSended.categories.length == 1 && dataSended.categories[0] == category.value.id) {
@@ -249,7 +248,7 @@ watch(currentPage, async (newPage) => {
 watch(lastSlug, (newSlug) => {
   filters.value.category = newSlug;
   filters.value.search = "";
-  filters.value.weights = [];
+  filters.value.attribute_value_ids = [];
   filters.value.inStock = false;
   filters.value.priceRange = ["", ""];
   sortBy.value = "newest";
@@ -262,13 +261,14 @@ watch(
     filters.value.search = newQuery.search || "";
     filters.value.inStock = newQuery.in_stock === "1";
     filters.value.category = lastSlug.value;
-    filters.value.weights = newQuery.weight ? newQuery.weight.split(",").map(Number) : [];
+    filters.value.attribute_value_ids = newQuery.attribute_value_ids ? newQuery.attribute_value_ids.split(",").map(Number) : [];
     filters.value.priceRange = [
       newQuery.min_price ? Number(newQuery.min_price) : 0,
       newQuery.max_price ? Number(newQuery.max_price) : 2000000,
     ];
     sortBy.value = newQuery.sort_by || "newest";
     currentPage.value = Number(newQuery.page) || 1;
+    refresh();
   }
 );
 </script>

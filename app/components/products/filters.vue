@@ -8,7 +8,8 @@
       </h3>
       <button class="jb-filter-collapse-btn" :class="{ 'is-open': !collapsed }">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+            d="M19 9l-7 7-7-7" />
         </svg>
       </button>
     </div>
@@ -16,33 +17,23 @@
     <!-- لیست -->
     <transition name="jb-collapse">
       <div v-show="!collapsed" class="jb-filter-box-body">
-        <label
+        <CategoryNode
           v-for="item in categories"
           :key="item.id"
-          class="jb-cat-item"
-          :class="{ 'is-checked': localSelectedCategories.includes(item.id) }"
-        >
-          <span class="jb-cat-item-title">{{ item.title }}</span>
-          <span class="jb-cat-checkbox">
-            <input
-              type="checkbox"
-              :value="item.id"
-              v-model="localSelectedCategories"
-            />
-            <span class="jb-cat-checkmark">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-          </span>
-        </label>
+          :item="item"
+          :selected="localSelectedCategories"
+          :selected-path="selectedPath"
+          :level="0"
+          @update:selected="localSelectedCategories = $event"
+        />
       </div>
     </transition>
   </div>
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref, computed, watch } from "vue";
+import CategoryNode from "./CategoryNode.vue";
 
 const props = defineProps({
   selectedCategories: { type: Array, default: () => [] },
@@ -53,9 +44,40 @@ const emit = defineEmits(["update:selectedCategories"]);
 const collapsed = ref(false);
 const localSelectedCategories = ref([...props.selectedCategories]);
 
-watch(localSelectedCategories, (val) => emit("update:selectedCategories", val));
-watch(() => props.selectedCategories, (val) => {
-  localSelectedCategories.value = [...val];
+watch(localSelectedCategories, (val) =>
+  emit("update:selectedCategories", val)
+);
+watch(
+  () => props.selectedCategories,
+  (val) => {
+    localSelectedCategories.value = [...val];
+  }
+);
+
+const selectedPath = computed(() => {
+  const selected = new Set(localSelectedCategories.value);
+  const path = new Set();
+
+  const walk = (nodes, ancestors) => {
+    let anySelected = false;
+    for (const node of nodes) {
+      const isSelected = selected.has(node.id);
+      let childHasSelected = false;
+      if (node.children?.length) {
+        childHasSelected = walk(node.children, [...ancestors, node.id]);
+      }
+      const hasSelectedDescendant = isSelected || childHasSelected;
+      if (hasSelectedDescendant) {
+        anySelected = true;
+        if (node.children?.length) path.add(node.id);
+        ancestors.forEach((a) => path.add(a));
+      }
+    }
+    return anySelected;
+  };
+
+  walk(props.categories, []);
+  return path;
 });
 </script>
 
@@ -126,75 +148,6 @@ watch(() => props.selectedCategories, (val) => {
   padding: 8px 6px 12px;
   display: flex;
   flex-direction: column;
-}
-
-/* آیتم دسته */
-.jb-cat-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  user-select: none;
-}
-
-.jb-cat-item:hover {
-  background: #f1f7f3;
-}
-
-.jb-cat-item.is-checked {
-  background: linear-gradient(135deg, #f4f9f6, #e8f3ec);
-}
-
-.jb-cat-item-title {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #4a5568;
-  transition: color 0.2s ease;
-}
-
-.jb-cat-item.is-checked .jb-cat-item-title {
-  color: #0e5a3a;
-  font-weight: 800;
-}
-
-/* چک‌باکس سفارشی */
-.jb-cat-checkbox {
-  position: relative;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.jb-cat-checkbox input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  cursor: pointer;
-  z-index: 2;
-}
-
-.jb-cat-checkmark {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  border: 2px solid rgba(14, 90, 58, 0.25);
-  background: #fff;
-  color: transparent;
-  transition: all 0.2s ease;
-}
-
-.jb-cat-checkbox input:checked + .jb-cat-checkmark {
-  background: linear-gradient(135deg, #0e5a3a, #8cc63f);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(14, 90, 58, 0.3);
 }
 
 /* انیمیشن باز/بسته */

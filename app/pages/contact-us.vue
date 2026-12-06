@@ -23,7 +23,7 @@ const apiBase = (config.public.apiBase || config.public.baseURL || "").replace(
 
 const defaultContactInfo = {
   address: "گلستان - شهر فاضل آباد خیابان رحمت آباد جنب درمانگاه شبانه روزی ابن سینا",
-  mobile: "09112788834",
+  mobile: "09367391677",
   phone: "017-xxxxxxxx",
   supportHours: "۰۹:۰۰ تا ۱۷:۰۰",
   storeHours: "۰۹:۰۰ تا ۲۱:۰۰",
