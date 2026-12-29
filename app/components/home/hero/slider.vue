@@ -1,11 +1,23 @@
 <template>
-  <div class="w-full h-[420px] md:h-[450px] overflow-hidden rounded-3xl shadow-md border border-gray-100">
+  <div
+    class="w-full overflow-hidden rounded-3xl  border border-[#e8f3ec] bg-white"
+  >
     <Swiper
+      :key="swiperKey"
       :modules="[Autoplay, Pagination, Navigation]"
       :slides-per-view="1"
-      :loop="false"
-      :autoplay="{ delay: 3500, disableOnInteraction: false }"
-      :pagination="true"
+      :space-between="0"
+      :loop="visibleSlides.length > 1"
+      :breakpoints="{
+        0: { slidesPerView: 1.12, spaceBetween: 12 },
+        581: { slidesPerView: 1, spaceBetween: 0 },
+      }"
+      :autoplay="
+        visibleSlides.length > 1
+          ? { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }
+          : false
+      "
+      :pagination="visibleSlides.length > 1 ? { clickable: true } : false"
       :navigation="{
         nextEl: '.hero-next',
         prevEl: '.hero-prev',
@@ -14,32 +26,34 @@
       dir="rtl"
     >
       <SwiperSlide
-        v-for="slide in slides"
+        v-for="slide in visibleSlides"
         :key="slide.id"
-        class="w-full h-full"
+        class="w-full"
       >
         <nuxt-link
-          :to="slide.link"
-          class="relative w-full h-full rounded-3xl px-8 py-9 flex justify-between overflow-hidden"
-          style="background: linear-gradient(135deg, #f4f9f6 0%, #e3f1e8 50%, #d1e8db 100%);"
+          :to="slide.link || '#'"
+          class="relative block w-full h-full overflow-hidden group rounded-2xl"
         >
-          <div :class="slide.type" class="absolute inset-0 flex z-0">
-            <img
-              :src="$getImageUrl(slide.image)"
-              class="h-full w-full object-cover"
-            />
-          </div>
+          <img
+            :src="$getImageUrl(slide.image)"
+            :alt="slide.title || 'اسلاید'"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03] max-[580px]:h-auto max-[580px]:object-contain"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-l from-black/25 via-transparent to-transparent pointer-events-none"
+          ></div>
         </nuxt-link>
       </SwiperSlide>
 
       <!-- دکمه بعدی (چپ) -->
-      <div class="hero-next custom-nav-btn">
-        <img src="/icons/arrow.svg" class="rotate-180" />
+      <div v-if="visibleSlides.length > 1" class="hero-next custom-nav-btn">
+        <img src="/icons/arrow.svg" class="rotate-180" alt="بعدی" />
       </div>
 
       <!-- دکمه قبلی (راست) -->
-      <div class="hero-prev custom-nav-btn">
-        <img src="/icons/arrow.svg" />
+      <div v-if="visibleSlides.length > 1" class="hero-prev custom-nav-btn">
+        <img src="/icons/arrow.svg" alt="قبلی" />
       </div>
     </Swiper>
   </div>
@@ -52,28 +66,96 @@ import "swiper/css/pagination";
 
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const { $getImageUrl } = useNuxtApp();
 
-defineProps<{ slides: any[] }>();
+const props = defineProps<{ slides: any[] }>();
+
+/* ===== تشخیص موبایل ===== */
+const isMobile = ref(false);
+const MOBILE_BREAKPOINT = 580;
+
+function updateIsMobile() {
+  isMobile.value = window.innerWidth <= MOBILE_BREAKPOINT;
+}
+
+onMounted(() => {
+  updateIsMobile();
+  window.addEventListener("resize", updateIsMobile);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("resize", updateIsMobile);
+});
+
+/* ===== فیلتر اسلایدها بر اساس نوع ===== */
+const visibleSlides = computed(() => {
+  const hasTypes = props.slides.some(
+    (s) => s.type === "mobile" || s.type === "desktop"
+  );
+
+  if (hasTypes) {
+    return props.slides.filter((s) =>
+      isMobile.value ? s.type === "mobile" : s.type === "desktop"
+    );
+  }
+
+  const hasMobileImage = props.slides.some((s) => s.mobileImage);
+  if (hasMobileImage) {
+    return props.slides.map((s) => ({
+      ...s,
+      image: isMobile.value ? s.mobileImage || s.image : s.image,
+    }));
+  }
+
+  return props.slides;
+});
+
+/* ===== کلید برای بازسازی Swiper هنگام تغییر breakpoint ===== */
+const swiperKey = computed(() => (isMobile.value ? "mobile" : "desktop"));
 </script>
 
 <style scoped>
 /* ===== Swiper ===== */
 :deep(.hero-swiper) {
-  height: 100%;
+  width: 100%;
+  aspect-ratio: 2118 / 480; /* دسکتاپ */
   border-radius: 24px;
   overflow: hidden;
 }
 
-/* ===== نقطه‌های Pagination ===== */
+/* ===== موبایل: نمایش جزئی اسلاید بعدی/قبلی ===== */
+@media (max-width: 580px) {
+  :deep(.hero-swiper) {
+    aspect-ratio: auto;
+    height: auto;
+    border-radius: 20px;
+    padding: 0 12px; /* فاصله از لبه‌ها تا جزئی از اسلاید کناری دیده شود */
+    overflow: visible; /* اجازه دیده‌شدن اسلایدهای کناری */
+  }
+
+  :deep(.swiper-slide) {
+    height: auto;
+  }
+
+  :deep(.swiper-slide a) {
+    height: auto;
+  }
+
+  :deep(.swiper-wrapper) {
+    overflow: visible;
+  }
+}
+
+/* ===== Pagination ===== */
 :deep(.swiper-pagination) {
-  bottom: 16px !important;
+  bottom: 12px !important;
 }
 
 :deep(.swiper-pagination-bullet) {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   background: #ffffff;
   opacity: 0.85;
   border-radius: 50%;
@@ -82,8 +164,8 @@ defineProps<{ slides: any[] }>();
 }
 
 :deep(.swiper-pagination-bullet-active) {
-  width: 26px;
-  height: 10px;
+  width: 24px;
+  height: 8px;
   background: linear-gradient(135deg, #0e5a3a, #8cc63f);
   border-radius: 999px;
   opacity: 1;
@@ -100,7 +182,7 @@ defineProps<{ slides: any[] }>();
   display: flex;
   align-items: center;
   justify-content: center;
-  top: 60%;
+  top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
   z-index: 20;
@@ -129,7 +211,6 @@ defineProps<{ slides: any[] }>();
   left: 14px !important;
 }
 
-/* ===== حالت غیرفعال ===== */
 :deep(.custom-nav-btn.swiper-button-disabled) {
   background: rgba(255, 255, 255, 0.9) !important;
   border: 2px solid #8cc63f !important;
@@ -143,20 +224,16 @@ defineProps<{ slides: any[] }>();
   filter: none;
   opacity: 0.7;
 }
-</style>
 
-<style>
-/* ===== ریسپانسیو اسلایدها ===== */
-.swiper-slide:has(.mobile) {
-  display: none;
-}
-
-@media (max-width: 580px) {
-  .swiper-slide:has(.desktop) {
-    display: none;
+@media (max-width: 640px) {
+  :deep(.custom-nav-btn) {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
   }
-  .swiper-slide:has(.mobile) {
-    display: block;
+  :deep(.custom-nav-btn img) {
+    width: 15px;
+    height: 15px;
   }
 }
 </style>

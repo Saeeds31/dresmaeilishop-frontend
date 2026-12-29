@@ -1,14 +1,13 @@
 <!-- app/components/home/sliders/HomeOfferSlider.client.vue -->
 <template>
   <div class="relative w-full h-full mb-4 newProductHome">
-    <!-- هدر: فقط دکمه‌های ناوبری -->
+    <!-- هدر: عنوان + دکمه‌های ناوبری -->
     <div class="flex flex-col md:flex-row items-center justify-between gap-2 mb-4">
-      <div  class="relative z-10 flex items-center justify-center gap-3 ">
+      <div class="relative z-10 flex items-center justify-center gap-3">
         <div class="w-[6px] h-[64px] rounded-full bg-gradient-to-b from-[#0e5a3a] to-[#8cc63f]"></div>
         <h2 class="text-lg md:text-2xl font-black text-[#0e5a3a] text-center">
           {{ mainTitle }}
         </h2>
-        <!-- خط تزئینی زیر عنوان -->
       </div>
       <div class="hero-nav flex gap-2">
         <div class="hero-prev custom-nav-btn">
@@ -20,17 +19,25 @@
       </div>
     </div>
 
-    <Swiper dir="rtl" :modules="[Navigation, Pagination]" :slides-per-view="3" :space-between="16" :breakpoints="{
-      320: { slidesPerView: 1.2, spaceBetween: 16 },
-      480: { slidesPerView: 2, spaceBetween: 20 },
-      768: { slidesPerView: 2.5, spaceBetween: 24 },
-      1024: { slidesPerView: 3, spaceBetween: 24 },
-      1280: { slidesPerView: 3, spaceBetween: 24 },
-    }" :navigation="{
-      nextEl: '.newProductHome .hero-next',
-      prevEl: '.newProductHome .hero-prev',
-    }" class="hero-swiper">
-      <SwiperSlide v-for="item in products" :key="item.id">
+    <Swiper
+      dir="rtl"
+      :modules="[Navigation, Pagination]"
+      :slides-per-view="3"
+      :space-between="16"
+      :breakpoints="{
+        320: { slidesPerView: 1.2, spaceBetween: 12 },
+        480: { slidesPerView: 2, spaceBetween: 16 },
+        768: { slidesPerView: 2.5, spaceBetween: 16 },
+        1024: { slidesPerView: 3, spaceBetween: 16 },
+        1280: { slidesPerView: slidesPerView, spaceBetween: 16 },
+      }"
+      :navigation="{
+        nextEl: '.newProductHome .hero-next',
+        prevEl: '.newProductHome .hero-prev',
+      }"
+      class="hero-swiper !pr-0"
+    >
+      <SwiperSlide v-for="item in products" :key="item.id" class="!h-auto">
         <SharedProductCard :product="item" />
       </SwiperSlide>
     </Swiper>
@@ -50,6 +57,12 @@ defineProps({
     type: Array,
     default: () => [],
   },
+  
+  slidesPerView: {
+    type: Number,
+    default:4,
+  },
+  
   mainTitle: {
     type: String,
     default: "جدیدترین‌های فروشگاه دکتر اسماعیلی",
@@ -96,5 +109,16 @@ defineProps({
 .newProductHome .custom-nav-btn.swiper-button-disabled img {
   filter: none;
   opacity: 0.6;
+}
+
+/* حذف padding داخلی Swiper تا کارت‌ها به بنر بچسبند */
+.newProductHome .hero-swiper {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* ارتفاع یکسان کارت‌ها */
+.newProductHome .swiper-slide {
+  height: auto !important;
 }
 </style>

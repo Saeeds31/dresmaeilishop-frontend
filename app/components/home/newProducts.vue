@@ -80,8 +80,6 @@
             </svg>
           </div>
         </div>
-        <HomeBanners class="block md:hidden" v-if="idx == 0 && banners" :banners="banners" />
-
       </div>
     </div>
   </section>

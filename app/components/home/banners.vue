@@ -1,6 +1,6 @@
 <template>
   <section class="flex flex-col md:flex-row gap-4 container gap py-18">
-    <nuxt-link v-for="(item, index) in banners" :key="index" to="" class="block w-full "
+    <nuxt-link v-for="(item, index) in banners" :key="index" :to="item.link" class="block w-full "
       :class="`md:w-[${item.ratio}%]`">
       <!-- تصویر دسکتاپ (فقط در دسکتاپ نمایش داده می‌شود) -->
       <figure v-if="item.image_desktop" class="hidden md:block">

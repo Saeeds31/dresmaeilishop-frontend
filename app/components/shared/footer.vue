@@ -7,15 +7,13 @@
 
     <div class="container mx-auto px-4 md:px-8 lg:px-12 xl:px-28 relative z-10">
       <!-- ============================================================
-           ردیف بالا: لوگو + مزیت‌ها (کارت‌های کوچک)
+           ردیف بالا: لوگو + مزیت‌ها
       ============================================================ -->
       <div class="jb-advantages-row">
-        <!-- لوگو -->
         <NuxtLink to="/" class="jb-footer-logo">
           <img src="/images/logo.png" :alt="siteName" />
         </NuxtLink>
 
-        <!-- مزیت‌ها -->
         <div class="jb-advantages-grid">
           <div class="jb-advantage-card">
             <div class=" ">
@@ -24,7 +22,6 @@
                   referrerpolicy='origin'
                   src='https://trustseal.enamad.ir/logo.aspx?id=8733748&Code=sxt0MKzJwmSrYxHxWydz5kT1JKoCGYlO' alt=''
                   style='cursor:pointer' code='sxt0MKzJwmSrYxHxWydz5kT1JKoCGYlO'></a>
-
             </div>
             <h4 class="jb-advantage-title"> نماد الکترونیک </h4>
             <p class="jb-advantage-subtitle"> اینماد </p>
@@ -37,7 +34,6 @@
                   referrerpolicy='origin'
                   src='https://trustseal.enamad.ir/logo.aspx?id=702342&Code=u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV' alt=''
                   style='cursor:pointer' code='u8S0xaRkdoZnDjpDmRlQLwXDczeitXnV'></a>
-
             </div>
             <h4 class="jb-advantage-title">{{ item.title }}</h4>
             <p class="jb-advantage-subtitle">{{ item.subtitle }}</p>
@@ -45,14 +41,13 @@
         </div>
       </div>
 
-      <!-- خط جداکننده بریده‌بریده -->
       <div class="jb-footer-divider"></div>
 
       <!-- ============================================================
            ردیف میانی: ستون‌های لینک
       ============================================================ -->
       <div class="jb-footer-columns">
-        <!-- ستون ۱: دسترسی سریع -->
+        <!-- ستون ۱ -->
         <div class="jb-footer-col">
           <h5 class="jb-footer-col-title">
             <span class="jb-footer-col-dot"></span>
@@ -68,7 +63,7 @@
           </ul>
         </div>
 
-        <!-- ستون ۲: دسته‌بندی‌ها -->
+        <!-- ستون ۲ -->
         <div class="jb-footer-col">
           <h5 class="jb-footer-col-title">
             <span class="jb-footer-col-dot"></span>
@@ -84,7 +79,7 @@
           </ul>
         </div>
 
-        <!-- ستون ۳: شبکه‌های اجتماعی -->
+        <!-- ستون ۳ -->
         <div class="jb-footer-col">
           <h5 class="jb-footer-col-title">
             <span class="jb-footer-col-dot"></span>
@@ -104,7 +99,7 @@
           </div>
         </div>
 
-        <!-- ستون ۴: اطلاعات تماس -->
+        <!-- ستون ۴ -->
         <div class="jb-footer-col">
           <h5 class="jb-footer-col-title">
             <span class="jb-footer-col-dot"></span>
@@ -124,11 +119,10 @@
         </div>
       </div>
 
-      <!-- خط جداکننده -->
       <div class="jb-footer-divider"></div>
 
       <!-- ============================================================
-           ردیف پایین: کپی‌رایت + برگشت به بالا
+           ردیف پایین
       ============================================================ -->
       <div class="jb-footer-bottom">
         <p class="jb-footer-copy">{{ footerNote }}</p>
@@ -137,7 +131,6 @@
           پیاده‌سازی توسط پدهوشا
         </a>
 
-        <!-- دکمه برگشت به بالا -->
         <button type="button" class="jb-scroll-top" @click="scrollTop" aria-label="برگشت به بالا">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
@@ -146,16 +139,112 @@
         </button>
       </div>
     </div>
+
+    <!-- ==================== نوار پایین موبایل (۴ دکمه) ==================== -->
+    <nav class="jb-mobile-bottom-nav md:hidden" dir="rtl">
+      <div class="jb-mobile-bottom-grid">
+        <!-- خانه -->
+        <NuxtLink to="/" class="jb-mobile-bottom-item" active-class="is-active">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5" />
+          </svg>
+          <span>خانه</span>
+        </NuxtLink>
+
+        <!-- دسته‌بندی (باز کردن drawer از بغل) -->
+        <button type="button" @click="openMobileCategories" class="jb-mobile-bottom-item">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>دسته‌بندی</span>
+        </button>
+
+        <!-- سبد خرید -->
+        <button type="button" @click="openCartSidebar" class="jb-mobile-bottom-item relative">
+          <span class="relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M6 7h12l-1 12H7L6 7zm3 0V5a3 3 0 016 0v2" />
+            </svg>
+            <span v-if="cartItemsCount > 0" class="jb-mobile-bottom-badge">{{ cartItemsCount }}</span>
+          </span>
+          <span>سبد خرید</span>
+        </button>
+
+        <!-- پنل کاربری -->
+        <NuxtLink to="/panel" class="jb-mobile-bottom-item" active-class="is-active">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>پنل کاربری</span>
+        </NuxtLink>
+      </div>
+    </nav>
+
+    <!-- ==================== Drawer دسته‌بندی (از بغل راست) ==================== -->
+    <transition name="slide">
+      <div v-if="isCatDrawerOpen" class="fixed inset-0 bg-black/50 z-[10000] backdrop-blur-sm" @click="closeMobileCategories">
+        <div class="bg-white fixed right-0 top-0 h-full w-[88vw] max-w-[380px] flex flex-col shadow-2xl" @click.stop>
+          <!-- هدر -->
+          <div class="flex items-center justify-between px-4 py-4 border-b border-gray-100 shrink-0 bg-gray-50">
+            <span class="font-black text-[#0e5a3a] text-sm">دسته‌بندی محصولات</span>
+            <button @click="closeMobileCategories"
+              class="p-2 rounded-full bg-white shadow-sm text-gray-500 hover:text-red-500 transition-colors"
+              aria-label="بستن">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- محتوای دسته‌بندی -->
+          <div class="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3">
+            <div v-if="loadingCategories" class="text-center text-gray-400 text-sm py-8">
+              در حال بارگذاری...
+            </div>
+            <template v-else>
+              <div v-for="cat in categories" :key="cat.id" class="border border-gray-100 rounded-xl overflow-hidden">
+                <button @click="toggleMobileCat(cat.id)"
+                  class="w-full flex items-center justify-between bg-gray-50 px-4 py-3 text-sm font-bold text-gray-800">
+                  {{ cat.title }}
+                  <svg v-if="cat.children && cat.children.length" xmlns="http://www.w3.org/2000/svg"
+                    class="w-4 h-4 transition-transform" :class="{ 'rotate-180': openMobileCat === cat.id }"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div v-if="openMobileCat === cat.id && cat.children" class="bg-white p-3 space-y-2">
+                  <nuxt-link v-for="sub in cat.children" :key="sub.id"
+                    :to="`/products/${cat.slug ?? cat.id}/${sub.slug ?? sub.id}`"
+                    @click="closeMobileCategories"
+                    class="block text-sm text-gray-600 hover:text-[#0e5a3a] py-1 border-b border-gray-50 last:border-0">
+                    {{ sub.title }}
+                  </nuxt-link>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </transition>
+
+    <!-- فاصله پایین صفحه تا نوار روی محتوا نیفتد -->
+    <div class="h-16 md:hidden"></div>
   </footer>
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, ref, onMounted, onBeforeUnmount } from "vue";
 import { useSettingStore } from "~/store/settings.js";
+import { useCategoryStore } from "~/store/menu.js";
 import { storeToRefs } from "pinia";
 
 const settingStore = useSettingStore();
 const { settings, menus } = storeToRefs(settingStore);
+const categoryStore = useCategoryStore();
 
 const siteName = computed(
   () => settings.value?.site?.site_name || "فروشگاه دکتر اسماعیلی"
@@ -173,10 +262,10 @@ const advantages = [
   { title: "پشتیبانی", subtitle: "در روزهای کاری", icon: "/icons/support.svg" },
   { title: "قیمت مناسب", subtitle: "خرید بدون واسطه", icon: "/icons/quality.svg" },
   { title: "پرداخت امن", subtitle: "درگاه بانکی", icon: "/icons/payment.svg" },
-  // { title: "ضمانت کیفیت", subtitle: "خرید با اطمینان", icon: "/icons/quality.svg", enamad: true },
 ];
+
 /* ============================================================
-   دسترسی سریع - از منوها یا fallback
+   دسترسی سریع
 ============================================================ */
 const fallbackQuickAccess = [
   { label: "درباره ما", href: "/about-us" },
@@ -197,7 +286,7 @@ const flatQuickAccess = computed(() => {
 });
 
 /* ============================================================
-   دسته‌بندی‌ها
+   دسته‌بندی‌ها (ستون فوتر)
 ============================================================ */
 const fallbackCategories = [
   { label: "مراقبت پوست", href: "/products/مراقبت-پوست" },
@@ -208,6 +297,41 @@ const fallbackCategories = [
 ];
 
 const flatCategories = computed(() => fallbackCategories);
+
+/* ============================================================
+   دسته‌بندی‌ها (drawer موبایل)
+============================================================ */
+const categories = ref([]);
+const loadingCategories = ref(false);
+const isCatDrawerOpen = ref(false);
+const openMobileCat = ref(null);
+
+const fetchCategories = async () => {
+  if (categories.value.length > 0) return;
+  loadingCategories.value = true;
+  try {
+    const res = await categoryStore.fetchFilters();
+    categories.value = res?.data?.categories || [];
+  } catch {
+    categories.value = [];
+  } finally {
+    loadingCategories.value = false;
+  }
+};
+
+const openMobileCategories = () => {
+  isCatDrawerOpen.value = true;
+  fetchCategories();
+};
+
+const closeMobileCategories = () => {
+  isCatDrawerOpen.value = false;
+  openMobileCat.value = null;
+};
+
+const toggleMobileCat = (id) => {
+  openMobileCat.value = openMobileCat.value === id ? null : id;
+};
 
 /* ============================================================
    شبکه‌های اجتماعی
@@ -279,6 +403,44 @@ const contactItems = computed(() => {
 });
 
 /* ============================================================
+   سبد خرید
+============================================================ */
+const cartItemsCount = ref(0);
+
+const readCartCount = () => {
+  if (typeof window === "undefined") return 0;
+  try {
+    const summary = JSON.parse(localStorage.getItem("cart-summary") || "{}");
+    if (typeof summary.totalQuantity === "number") return summary.totalQuantity;
+    const guestCart = JSON.parse(localStorage.getItem("guest-cart") || "{}");
+    const items = guestCart.items || [];
+    return items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+  } catch {
+    return 0;
+  }
+};
+
+const syncCartCount = () => {
+  cartItemsCount.value = readCartCount();
+};
+
+const openCartSidebar = () => {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event("open-cart-sidebar"));
+};
+
+onMounted(() => {
+  syncCartCount();
+  window.addEventListener("storage", syncCartCount);
+  window.addEventListener("cart-updated", syncCartCount);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("storage", syncCartCount);
+  window.removeEventListener("cart-updated", syncCartCount);
+});
+
+/* ============================================================
    برگشت به بالا
 ============================================================ */
 const scrollTop = () => {
@@ -288,9 +450,8 @@ const scrollTop = () => {
 
 <style scoped>
 /* =========================================================
-   فوتر - تم سفید و روشن با لهجه‌های سبز لوگو
+   فوتر
    ========================================================= */
-
 .jb-footer {
   position: relative;
   background: linear-gradient(180deg, #ffffff 0%, #f8fcf9 100%);
@@ -301,7 +462,6 @@ const scrollTop = () => {
   border-image: linear-gradient(90deg, transparent, #8cc63f, transparent) 1;
 }
 
-/* حباب‌های تزئینی - بسیار ملایم با لهجه سبز */
 .jb-footer-bubble {
   position: absolute;
   border-radius: 50%;
@@ -326,7 +486,7 @@ const scrollTop = () => {
 }
 
 /* =========================================================
-   ردیف مزیت‌ها
+   مزیت‌ها
    ========================================================= */
 .jb-advantages-row {
   display: flex;
@@ -361,7 +521,6 @@ const scrollTop = () => {
   opacity: 1;
 }
 
-/* گرید مزیت‌ها */
 .jb-advantages-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -433,7 +592,7 @@ const scrollTop = () => {
 }
 
 /* =========================================================
-   خط بریده‌بریده
+   خط جداکننده
    ========================================================= */
 .jb-footer-divider {
   height: 0;
@@ -454,13 +613,8 @@ const scrollTop = () => {
   box-shadow: 0 0 0 3px #fff;
 }
 
-.jb-footer-divider::before {
-  right: -4px;
-}
-
-.jb-footer-divider::after {
-  left: -4px;
-}
+.jb-footer-divider::before { right: -4px; }
+.jb-footer-divider::after { left: -4px; }
 
 /* =========================================================
    ستون‌ها
@@ -503,7 +657,6 @@ const scrollTop = () => {
   box-shadow: 0 0 0 3px rgba(140, 198, 63, 0.2);
 }
 
-/* ===== لینک‌ها ===== */
 .jb-footer-links {
   display: flex;
   flex-direction: column;
@@ -672,7 +825,6 @@ a.jb-contact-text:hover {
   color: #8cc63f;
 }
 
-/* دکمه برگشت به بالا */
 .jb-scroll-top {
   display: inline-flex;
   align-items: center;
@@ -713,17 +865,98 @@ a.jb-contact-text:hover {
 }
 
 /* =========================================================
+   نوار پایین موبایل
+   ========================================================= */
+.jb-mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid #eef2f0;
+  box-shadow: 0 -4px 20px rgba(14, 90, 58, 0.08);
+}
+
+.jb-mobile-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  height: 64px;
+}
+
+.jb-mobile-bottom-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  color: #718096;
+  font-size: 10px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.jb-mobile-bottom-item:hover,
+.jb-mobile-bottom-item.is-active,
+.jb-mobile-bottom-item.router-link-active {
+  color: #0e5a3a;
+}
+
+.jb-mobile-bottom-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #8cc63f;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #fff;
+}
+
+/* =========================================================
+   انیمیشن Drawer (از راست)
+   ========================================================= */
+.slide-enter-active,
+.slide-leave-active {
+  transition: opacity 0.25s ease;
+}
+.slide-enter-active > div,
+.slide-leave-active > div {
+  transition: transform 0.3s ease;
+}
+.slide-enter-from,
+.slide-leave-to {
+  opacity: 0;
+}
+.slide-enter-from > div,
+.slide-leave-to > div {
+  transform: translateX(100%);
+}
+
+/* =========================================================
    ریسپانسیو
    ========================================================= */
-
-/* تبلت */
 @media (min-width: 640px) {
   .jb-advantages-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* دسکتاپ */
 @media (min-width: 768px) {
   .jb-footer {
     padding: 64px 0 24px;

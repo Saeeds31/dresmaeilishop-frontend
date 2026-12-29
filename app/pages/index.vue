@@ -21,18 +21,16 @@
       <HomeSlider :sliders="home.sliders" />
       <HomeNewProductsList :new_products="home.is_rechargeables" />
       <!-- <HomeCategories :categories="home.selected_categories" /> -->
-      <HomeBanners class="hidden md:flex" v-if="home.banners?.after_products?.length"
+      <HomeBanners class=" md:flex" v-if="home.banners?.after_products?.length"
         :banners="home.banners.after_products" />
+      <section class="relative pt-10 px-28 max-md:px-8 max-lg:px-12">
+        <HomeSlidersHomeOfferSlider v-if="home && home.is_rechargeables && home.is_rechargeables.length"
+          mainTitle="محصولات شارژ مجدد" :products="home.is_rechargeables" />
+      </section>
+      <HomeBanners class=" md:flex" v-if="home.banners?.before_about?.length"
+        :banners="home.banners.before_about" />
       <HomeNewProducts :banners="home.banners?.after_products" :selectedCategoryList="home.selectedCategoryList"
         v-if="home && home.selectedCategoryList" />
-      <!-- <HomeBannerTriple :items="banners" /> -->
-      <!-- <HomeVotedRestockSection v-if="home && home.is_rechargeables && home.is_rechargeables.length"
-        :products="home.is_rechargeables" /> -->
-
-      <!-- <HomeBannerTriple v-if="bannersBeforeAbout.length" :items="bannersBeforeAbout" /> -->
-
-      <!-- <HomeBanners v-if="home.banners?.after_new_product?.length" :banners="home.banners.after_new_product" /> -->
-      <!-- <HomeBanners v-if="home.banners?.before_blog?.length" :banners="home.banners.before_blog" /> -->
       <AboutHomeStor />
       <HomeArticles :list="home.blogs" />
     </div>
@@ -149,37 +147,7 @@ const bannerAssets = {
   },
 };
 
-const banners = computed(() => {
-  const apiItems = home.value?.banners?.after_products || [];
-  return apiItems.map((b) => {
-    const asset = bannerAssets[b.id] || {};
-    return {
-      id: b.id,
-      title: b.title,
-      link: b.link,
-      image: b.image_desktop || asset.image,
-      bgFrom: asset.bgFrom || "#1f2937",
-      bgTo: asset.bgTo || "#111827",
-      button: asset.button || "مشاهده",
-    };
-  });
-});
 
-const bannersBeforeAbout = computed(() => {
-  const apiItems = home.value?.banners?.before_about || [];
-  return apiItems.map((b) => {
-    const asset = bannerAssets[b.id] || {};
-    return {
-      id: b.id,
-      title: b.title,
-      link: b.link,
-      image: b.image_desktop || asset.image,
-      bgFrom: asset.bgFrom || "#1f2937",
-      bgTo: asset.bgTo || "#111827",
-      button: asset.button || "مشاهده",
-    };
-  });
-});
 function handlerLastPosition() {
 
   if (localStorage.getItem("lastPosition")) {
